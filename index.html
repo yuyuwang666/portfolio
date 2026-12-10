@@ -4,14 +4,19 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#08080C">
-<title>视频作品集</title>
+<meta name="theme-color" content="#07070B">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="王鹏的视频作品集入口：MG 动画、3D、2D 与 AI 买量作品分类展示。">
+<title>王鹏｜视频作品集 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070B'/%3E%3Cg stroke='%2333E1FF' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M32 13v38M16 22.5l32 19M48 22.5l-32 19'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://my.feishu.cn">
 <!--
   ============================================================
-  想改什么，只看这三处：
-  ① <style> 里的 :root —— 配色、圆角、间距、背景光晕全在这块
+  想改什么，看这四处：
+  ① <style> 里的 :root —— 配色、圆角、间距、背景光晕
   ② 四个 <a class="cell"> —— 编号 / 字母 / 副标题 / 跳转链接
-  ③ 最下面的 <header> 文案 —— 标题和那句说明
+  ③ 最下面的 <header> 文案 —— 标题和说明
+  ④ 页面底部脚本里的 SNOW_CONFIG —— 雪花数量、透明度、速度
   改完保存，刷新浏览器即可看到效果。
   ============================================================
 -->
@@ -19,10 +24,11 @@
   :root{
     /* ①-1 底色与文字
        想换浅色：--bg 改 #F5F5F7，--ink 改 #111111，--line 改 rgba(0,0,0,.1) */
-    --bg:   #08080C;
+    --bg:   #07070B;
     --ink:  #F5F6F8;
-    --dim:  #8A8C99;
+    --dim:  #9496A6;
     --line: rgba(255,255,255,.09);
+    --line-strong: rgba(255,255,255,.16);
 
     /* ①-2 四个按钮的主色，按顺序对应：MG / 3D / 2D / AI */
     --c1: #33E1FF;
@@ -31,46 +37,96 @@
     --c4: #FFB454;
 
     /* ①-3 尺寸：--gap 越大越松，--radius 越小越方 */
-    --gap:    13px;
+    --gap:    12px;
     --radius: 22px;
     --max-w:  460px;
+    --ease:   cubic-bezier(.22,.75,.26,1);
 
     /* ①-4 背景三团光晕的浓淡，改成 0 就完全关掉 */
-    --glow-a: .20;
-    --glow-b: .20;
-    --glow-c: .13;
+    --glow-a: .18;
+    --glow-b: .18;
+    --glow-c: .10;
   }
 
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--bg)}
   html,body{margin:0;padding:0}
   body{
     min-height:100vh;
+    min-height:100svh;
     background:var(--bg);
     color:var(--ink);
     font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
     padding:calc(28px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));
-    display:flex;justify-content:center;overflow-x:hidden;
+    display:flex;justify-content:center;align-items:center;
+    overflow-x:hidden;isolation:isolate;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
+  ::selection{background:rgba(51,225,255,.24);color:#fff}
+
+  /* 背景光晕 + 一层很轻的颗粒，避免大面积深色发灰、发闷 */
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
     background:
       radial-gradient(60% 38% at 12% -6%, rgba(51,225,255,var(--glow-a)), transparent 70%),
       radial-gradient(58% 40% at 92% 8%, rgba(167,139,250,var(--glow-b)), transparent 72%),
       radial-gradient(70% 40% at 50% 108%, rgba(255,180,84,var(--glow-c)), transparent 70%);
+    animation:ambient 12s ease-in-out infinite alternate;
   }
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:3;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:160px 160px;
+  }
+
+  /* 雪花与点击特效画布：浮在内容上方，但不拦截鼠标 */
+  #fx{
+    position:fixed;inset:0;width:100%;height:100%;
+    pointer-events:none;z-index:2;
+  }
+
   .wrap{width:100%;max-width:var(--max-w);position:relative;z-index:1}
 
   /* 顶部文案 */
-  header{margin-bottom:26px}
+  header{margin-bottom:23px;animation:rise .75s var(--ease) .04s backwards}
   .tag{
-    display:inline-flex;align-items:center;gap:7px;
-    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
-    border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:16px;
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;margin-bottom:15px;
+    background:rgba(255,255,255,.025);
   }
-  .tag i{width:5px;height:5px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
-  h1{font-size:31px;line-height:1.24;margin:0 0 10px;font-weight:700;letter-spacing:-.5px}
-  h1 em{font-style:normal;color:var(--dim);font-weight:400;font-size:20px}
-  header p{margin:0;font-size:13px;line-height:1.7;color:var(--dim)}
+  .tag i{position:relative;width:5px;height:5px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+  .tag i::after{
+    content:"";position:absolute;inset:-3px;border-radius:50%;
+    border:1px solid rgba(51,225,255,.55);
+    animation:ping 3.6s ease-out infinite;
+  }
+  h1{
+    margin:0;font-size:clamp(30px,7.5vw,36px);line-height:1.18;
+    font-weight:700;letter-spacing:-.035em;
+  }
+  h1 em{
+    display:block;margin-top:7px;font-style:normal;font-weight:500;
+    font-size:13px;line-height:1.4;letter-spacing:.2em;color:var(--dim);
+  }
+  h1 em::before{
+    content:"";display:inline-block;width:20px;height:1px;margin-right:10px;
+    vertical-align:middle;background:linear-gradient(90deg,var(--c1),transparent);
+  }
+  header p{
+    margin:12px 0 0;max-width:38em;
+    font-size:13px;line-height:1.75;color:var(--dim);text-wrap:pretty;
+  }
+  .head-meta{
+    display:flex;align-items:center;gap:12px;margin-top:17px;
+    font-size:9px;line-height:1;letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(255,255,255,.3);font-variant-numeric:tabular-nums;
+  }
+  .head-meta .rule{
+    flex:1;height:1px;
+    background:linear-gradient(90deg,rgba(255,255,255,.14),rgba(255,255,255,0));
+  }
 
   /* 四宫格 */
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
@@ -79,55 +135,134 @@
     border-radius:var(--radius);text-decoration:none;color:inherit;
     border:1px solid var(--line);
     background:linear-gradient(158deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 55%,rgba(255,255,255,.05));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.065);
     padding:16px;
-    transition:transform .16s ease,border-color .25s ease,box-shadow .3s ease,background .25s ease;
+    transition:transform .22s var(--ease),border-color .25s ease,box-shadow .35s ease,background .25s ease;
+    animation:rise .72s var(--ease) backwards;
   }
+  .cell:nth-child(1){animation-delay:.10s}
+  .cell:nth-child(2){animation-delay:.17s}
+  .cell:nth-child(3){animation-delay:.24s}
+  .cell:nth-child(4){animation-delay:.31s}
   .cell::after{              /* 按钮内部那团色光 */
     content:"";position:absolute;width:150px;height:150px;border-radius:50%;
-    right:-46px;bottom:-56px;filter:blur(30px);opacity:.55;background:var(--c);
-    transition:opacity .3s ease,transform .3s ease;
+    right:-46px;bottom:-56px;filter:blur(30px);opacity:.5;background:var(--c);
+    transition:opacity .35s ease,transform .35s ease;
   }
-  .cell:active{transform:scale(.972)}
+  .cell:active{transform:scale(.972);border-color:var(--c)}
+  .cell:active::after{opacity:.9;transform:scale(1.1)}
   .cell:focus-visible{outline:2px solid var(--c);outline-offset:3px}
-  @media (hover:hover){
-    .cell:hover{
-      border-color:var(--c);
-      background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%,rgba(255,255,255,.06));
-      box-shadow:0 16px 44px -20px var(--c);
-    }
-    .cell:hover::after{opacity:.9;transform:scale(1.12)}
-  }
 
   .arrow{
-    position:absolute;right:15px;top:15px;width:26px;height:26px;border-radius:50%;
-    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
-    color:rgba(255,255,255,.62);font-size:12px;background:rgba(255,255,255,.04);
+    position:absolute;right:14px;top:14px;z-index:2;
+    width:27px;height:27px;border-radius:50%;
+    border:1px solid var(--line-strong);display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.6);font-size:12px;background:rgba(255,255,255,.035);
+    transition:transform .25s var(--ease),color .25s ease,border-color .25s ease,background .25s ease;
   }
   .inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
-  .num{display:block;font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.34);font-variant-numeric:tabular-nums}
-  .abbr{
-    display:block;margin-top:auto;font-size:34px;line-height:1;font-weight:800;letter-spacing:-1.2px;
-    color:#fff;filter:drop-shadow(0 0 16px var(--c));
+  .num{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.36);
+    font-variant-numeric:tabular-nums;
   }
-  .sub{display:block;margin-top:7px;font-size:11px;color:var(--dim)}
+  .num::before{
+    content:"";width:4px;height:4px;border-radius:50%;
+    background:var(--c);opacity:.8;box-shadow:0 0 8px var(--c);
+  }
+  .abbr{
+    display:block;margin-top:auto;
+    font-size:36px;line-height:.94;font-weight:800;letter-spacing:-1.4px;
+    color:#fff;filter:drop-shadow(0 0 16px var(--c));
+    transition:transform .28s var(--ease);
+  }
+  .sub{display:block;margin-top:8px;font-size:11.5px;line-height:1.3;color:var(--dim)}
+
+  @media (hover:hover){
+    .cell:hover{
+      transform:translateY(-3px);
+      border-color:var(--c);
+      background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%,rgba(255,255,255,.06));
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 18px 48px -24px var(--c);
+    }
+    .cell:hover::after{opacity:.9;transform:scale(1.12)}
+    .cell:hover .arrow{
+      transform:translate(1px,-1px);
+      color:#fff;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.065);
+    }
+    .cell:hover .abbr{transform:translateX(2px)}
+  }
 
   /* 底部「全部作品」 */
   .all{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
-    margin-top:14px;padding:15px 17px;border-radius:18px;
-    border:1px solid var(--line);background:rgba(255,255,255,.035);
+    margin-top:12px;padding:14px 16px;border-radius:18px;
+    border:1px solid var(--line);background:rgba(255,255,255,.032);
     text-decoration:none;color:var(--ink);font-size:13.5px;
-    transition:transform .16s ease,border-color .2s ease;
+    transition:transform .22s var(--ease),border-color .22s ease,background .22s ease;
+    animation:rise .72s var(--ease) .38s backwards;
   }
   .all:active{transform:scale(.985)}
+  .all:focus-visible{outline:2px solid var(--c1);outline-offset:3px}
   .all .txt{display:flex;flex-direction:column;gap:3px}
   .all small{font-size:11px;color:var(--dim)}
-  .all .go{font-size:12px;color:var(--dim)}
-  footer{margin-top:22px;font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+  .all .go{
+    display:flex;align-items:center;gap:5px;font-size:12px;color:var(--dim);
+    transition:transform .25s var(--ease),color .25s ease;
+  }
+  @media (hover:hover){
+    .all:hover{border-color:var(--line-strong);background:rgba(255,255,255,.05);transform:translateY(-2px)}
+    .all:hover .go{color:var(--ink);transform:translateX(2px)}
+  }
+
+  footer{
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    margin-top:20px;font-size:10.5px;color:rgba(255,255,255,.26);
+    animation:fade .8s ease .55s backwards;
+  }
+  footer .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.2)}
 
   @media (min-width:560px){
     h1{font-size:38px}
-    .abbr{font-size:40px}
+    .abbr{font-size:42px}
+  }
+
+  /* 矮屏收紧一点，尽量少滚动 */
+  @media (max-height:720px){
+    body{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+    header{margin-bottom:18px}
+    .tag{margin-bottom:12px}
+    header p{margin-top:9px;line-height:1.65}
+    .head-meta{margin-top:13px}
+    .cell{padding:14px}
+    .abbr{font-size:34px}
+    .all{margin-top:10px;padding:12px 14px}
+    footer{margin-top:16px}
+  }
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(13px)}
+    to{opacity:1;transform:none}
+  }
+  @keyframes fade{
+    from{opacity:0}
+    to{opacity:1}
+  }
+  @keyframes ambient{
+    from{opacity:.78}
+    to{opacity:1}
+  }
+  @keyframes ping{
+    0%{transform:scale(1);opacity:.5}
+    75%,100%{transform:scale(2.5);opacity:0}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
   }
 </style>
 </head>
@@ -137,72 +272,388 @@
     <!-- ③ 顶部文案 -->
     <header>
       <div class="tag"><i></i>Portfolio 2026</div>
-      <h1>视频作品集 <em>Selected Works</em></h1>
-      <p>四类方向的成片与实验镜头，点方块进入对应作品区，可直接播放。</p>
+      <h1>求职者王鹏<em>视频作品集展示</em></h1>
+      <p>MG · 3D · 2D · AI 分类作品，点击方块进入对应作品区，视频可直接播放。</p>
+      <div class="head-meta" aria-hidden="true">
+        <span>04 Collections</span>
+        <span class="rule"></span>
+        <span>Click to explore</span>
+      </div>
     </header>
 
-    <main class="grid">
+    <main class="grid" aria-label="作品分类">
 
       <!-- 按钮 01 · MG　颜色改 :root 的 --c1 -->
       <a class="cell" style="--c:var(--c1)"
          href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vew9FczWcR"
-         target="_blank" rel="noopener">
-        <div class="arrow">↗</div>
+         target="_blank" rel="noopener" aria-label="MG 动画区，在新标签页打开">
+        <div class="arrow" aria-hidden="true">↗</div>
         <div class="inner">
           <span class="num">01</span>
           <span class="abbr">MG</span>
-          <span class="sub">Motion Graphics</span>
+          <span class="sub">MG 动画区</span>
         </div>
       </a>
 
       <!-- 按钮 02 · 3D　颜色改 --c2 -->
       <a class="cell" style="--c:var(--c2)"
          href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewA7BGnUX"
-         target="_blank" rel="noopener">
-        <div class="arrow">↗</div>
+         target="_blank" rel="noopener" aria-label="3D 作品区，在新标签页打开">
+        <div class="arrow" aria-hidden="true">↗</div>
         <div class="inner">
           <span class="num">02</span>
           <span class="abbr">3D</span>
-          <span class="sub">Three Dimension</span>
+          <span class="sub">3D 作品区</span>
         </div>
       </a>
 
       <!-- 按钮 03 · 2D　颜色改 --c3 -->
       <a class="cell" style="--c:var(--c3)"
          href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewFF0VTvJ"
-         target="_blank" rel="noopener">
-        <div class="arrow">↗</div>
+         target="_blank" rel="noopener" aria-label="2D 作品区，在新标签页打开">
+        <div class="arrow" aria-hidden="true">↗</div>
         <div class="inner">
           <span class="num">03</span>
           <span class="abbr">2D</span>
-          <span class="sub">Two Dimension</span>
+          <span class="sub">2D 作品区</span>
         </div>
       </a>
 
       <!-- 按钮 04 · AI　颜色改 --c4 -->
       <a class="cell" style="--c:var(--c4)"
          href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewJaVb1xX"
-         target="_blank" rel="noopener">
-        <div class="arrow">↗</div>
+         target="_blank" rel="noopener" aria-label="AI 买量创意，在新标签页打开">
+        <div class="arrow" aria-hidden="true">↗</div>
         <div class="inner">
           <span class="num">04</span>
           <span class="abbr">AI</span>
-          <span class="sub">AI Visual</span>
+          <span class="sub">AI 买量创意</span>
         </div>
       </a>
 
     </main>
 
     <a class="all" href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewSSzqbSD"
-       target="_blank" rel="noopener">
+       target="_blank" rel="noopener" aria-label="浏览全部作品分类，在新标签页打开">
       <span class="txt">
-        <span>全部作品</span>
-        <small>按分类混排一览</small>
+        <span>浏览全部作品分类</span>
+        <small>点击前往飞书表格</small>
       </span>
-      <span class="go">打开 ↗</span>
+      <span class="go">打开 <span aria-hidden="true">↗</span></span>
     </a>
 
-    <footer>作品持续更新</footer>
+    <footer>
+      <span>© 2026 王鹏</span>
+      <span class="dot" aria-hidden="true"></span>
+      <span>作品集仅供展示</span>
+    </footer>
   </div>
+
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ④ 雪花参数：数量调小更克制，透明度建议 .4 ~ .7，速度 1 为默认 */
+  const SNOW_CONFIG = {
+    min: 9,          // 最少雪花数
+    max: 22,         // 最多雪花数
+    opacity: .70,    // 整体透明度
+    speed: 1,        // 下落速度倍率
+    clickEffects: true
+  };
+
+  const canvas = document.getElementById("fx");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const TAU = Math.PI * 2;
+  const rand = (min, max) => min + Math.random() * (max - min);
+
+  let W = 0, H = 0, DPR = 1;
+  let flakes = [], rings = [], sparks = [];
+  let rafId = 0, running = false, lastTime = 0, bornAt = performance.now();
+  let resizeTimer = 0;
+
+  /* 预渲染一张柔光雪花贴图，比逐帧 shadowBlur 便宜很多 */
+  const snowSprite = document.createElement("canvas");
+  snowSprite.width = snowSprite.height = 64;
+  const sctx = snowSprite.getContext("2d");
+  const glow = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  glow.addColorStop(0, "rgba(255,255,255,1)");
+  glow.addColorStop(.16, "rgba(255,255,255,.75)");
+  glow.addColorStop(.42, "rgba(255,255,255,.18)");
+  glow.addColorStop(1, "rgba(255,255,255,0)");
+  sctx.fillStyle = glow;
+  sctx.fillRect(0, 0, 64, 64);
+
+  function snowCount() {
+    const n = Math.round((W * H) / 70000);
+    return Math.max(SNOW_CONFIG.min, Math.min(SNOW_CONFIG.max, n));
+  }
+
+  function makeFlake(anywhere) {
+    const depth = Math.random(); // 0 远 / 1 近
+    return {
+      x: rand(-W * .04, W * 1.04),
+      y: anywhere ? rand(-H * .15, H) : rand(-26, -6),
+      r: .65 + depth * 2.1 + rand(0, .45),
+      vy: (7 + depth * 17 + rand(0, 4)) * SNOW_CONFIG.speed,
+      sway: rand(3, 11) * (.45 + depth * .55),
+      phase: rand(0, TAU),
+      freq: rand(.25, .65),
+      twinkle: rand(.55, 1.35),
+      alpha: rand(.38, .82) * (.55 + depth * .45) * SNOW_CONFIG.opacity,
+      crystal: Math.random() < .34,
+      rot: rand(0, TAU),
+      spin: rand(-.18, .18)
+    };
+  }
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width = Math.max(1, Math.round(W * DPR));
+    canvas.height = Math.max(1, Math.round(H * DPR));
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+    const target = snowCount();
+    while (flakes.length < target) flakes.push(makeFlake(true));
+    if (flakes.length > target) flakes.length = target;
+    for (const f of flakes) {
+      f.x = Math.min(W + 12, Math.max(-12, f.x));
+      f.y = Math.min(H, Math.max(-12, f.y));
+    }
+
+    if (motionQuery.matches) {
+      ctx.clearRect(0, 0, W, H);
+      drawSnow(performance.now(), 0, 1);
+    }
+  }
+
+  function drawSnow(now, dt, fade) {
+    const seconds = now / 1000;
+    for (const f of flakes) {
+      if (dt > 0) {
+        f.y += f.vy * dt;
+        f.x += Math.sin(seconds * f.freq + f.phase) * f.sway * dt;
+        f.rot += f.spin * dt;
+
+        if (f.y - f.r > H + 8) {
+          Object.assign(f, makeFlake(false));
+        }
+        if (f.x < -18) f.x = W + 18;
+        else if (f.x > W + 18) f.x = -18;
+      }
+
+      const twinkle = .76 + .24 * Math.sin(seconds * f.twinkle + f.phase);
+      const alpha = Math.max(0, Math.min(1, f.alpha * twinkle * fade));
+      if (alpha < .008) continue;
+
+      ctx.globalAlpha = alpha;
+      if (f.crystal) {
+        drawCrystal(f.x, f.y, f.r, f.rot);
+      } else {
+        const size = f.r * 4.4;
+        ctx.drawImage(snowSprite, f.x - size / 2, f.y - size / 2, size, size);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function drawCrystal(x, y, r, rot) {
+    const len = r * 1.75;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.strokeStyle = "rgba(255,255,255,.95)";
+    ctx.lineWidth = Math.max(.45, r * .2);
+    ctx.lineCap = "round";
+
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3;
+      const cos = Math.cos(a), sin = Math.sin(a);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(cos * len, sin * len);
+      ctx.stroke();
+
+      const bx = cos * len * .62, by = sin * len * .62;
+      for (const side of [-1, 1]) {
+        const ba = a + side * Math.PI / 4;
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.lineTo(bx + Math.cos(ba) * len * .3, by + Math.sin(ba) * len * .3);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  function toRgb(color) {
+    color = String(color || "").trim();
+    let m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color);
+    if (m) {
+      let hex = m[1];
+      if (hex.length === 3) hex = hex.split("").map(ch => ch + ch).join("");
+      return [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16)
+      ].join(",");
+    }
+    m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i.exec(color);
+    if (m) return `${Math.round(m[1])},${Math.round(m[2])},${Math.round(m[3])}`;
+    return "207,231,255";
+  }
+
+  function accentAt(target) {
+    const host = target instanceof Element ? target.closest(".cell") : null;
+    if (!host) return "207,231,255";
+    return toRgb(getComputedStyle(host).getPropertyValue("--c"));
+  }
+
+  function addClickEffect(x, y, target) {
+    const rgb = accentAt(target);
+    rings.push({ x, y, age: 0, life: .6, from: 3, to: 36, width: 1.15, rgb, alpha: .58 });
+    rings.push({ x, y, age: 0, life: .95, from: 8, to: 68, width: .8, rgb, alpha: .2 });
+    rings.push({ x, y, age: 0, life: .42, from: 1, to: 22, width: 0, rgb, alpha: .28 });
+
+    const amount = 8;
+    for (let i = 0; i < amount; i++) {
+      const angle = rand(0, TAU);
+      const speed = rand(24, 82);
+      sparks.push({
+        x, y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - rand(4, 22),
+        age: 0,
+        life: rand(.45, .85),
+        r: rand(.8, 2.15),
+        rgb: Math.random() < .6 ? rgb : "255,255,255"
+      });
+    }
+  }
+
+  function drawEffects(dt) {
+    for (let i = rings.length - 1; i >= 0; i--) {
+      const ring = rings[i];
+      ring.age += dt;
+      const t = ring.age / ring.life;
+      if (t >= 1) { rings.splice(i, 1); continue; }
+
+      const progress = 1 - Math.pow(1 - t, 3);
+      const easeOut = 1 - t;
+      if (ring.width === 0) {
+        const g = ctx.createRadialGradient(ring.x, ring.y, 0, ring.x, ring.y, ring.from + (ring.to - ring.from) * progress + 6);
+        g.addColorStop(0, `rgba(${ring.rgb},${ring.alpha * easeOut})`);
+        g.addColorStop(1, `rgba(${ring.rgb},0)`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.from + (ring.to - ring.from) * progress + 6, 0, TAU);
+        ctx.fill();
+        continue;
+      }
+
+      ctx.beginPath();
+      ctx.arc(ring.x, ring.y, ring.from + (ring.to - ring.from) * progress, 0, TAU);
+      ctx.strokeStyle = `rgba(${ring.rgb},${ring.alpha * easeOut})`;
+      ctx.lineWidth = Math.max(.35, ring.width * easeOut);
+      ctx.stroke();
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      p.age += dt;
+      const t = p.age / p.life;
+      if (t >= 1) { sparks.splice(i, 1); continue; }
+
+      p.vx *= Math.max(0, 1 - 2.2 * dt);
+      p.vy += 26 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r * (1 - t * .35), 0, TAU);
+      ctx.fillStyle = `rgba(${p.rgb},${(1 - t) * .85})`;
+      ctx.fill();
+    }
+  }
+
+  function frame(now) {
+    if (!running) return;
+    const dt = Math.min(.05, (now - lastTime) / 1000 || .016);
+    lastTime = now;
+
+    ctx.clearRect(0, 0, W, H);
+
+    const rawFade = Math.max(0, Math.min(1, (now - bornAt) / 1800));
+    const fade = 1 - Math.pow(1 - rawFade, 3);
+    drawSnow(now, dt, fade);
+    drawEffects(dt);
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function startLoop() {
+    if (running || motionQuery.matches) return;
+    running = true;
+    lastTime = performance.now();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function stopLoop() {
+    running = false;
+    cancelAnimationFrame(rafId);
+  }
+
+  function onResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 120);
+  }
+
+  function onPointerDown(event) {
+    if (!SNOW_CONFIG.clickEffects || motionQuery.matches) return;
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (!Number.isFinite(event.clientX) || !Number.isFinite(event.clientY)) return;
+
+    addClickEffect(event.clientX, event.clientY, event.target);
+    if (!running) startLoop();
+  }
+
+  window.addEventListener("resize", onResize, { passive: true });
+  window.addEventListener("pointerdown", onPointerDown, { passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      stopLoop();
+    } else if (!motionQuery.matches) {
+      lastTime = performance.now();
+      startLoop();
+    }
+  });
+
+  const onMotionChange = () => {
+    stopLoop();
+    rings = [];
+    sparks = [];
+    if (motionQuery.matches) {
+      ctx.clearRect(0, 0, W, H);
+      drawSnow(performance.now(), 0, 1);
+    } else {
+      bornAt = performance.now();
+      startLoop();
+    }
+  };
+  if (motionQuery.addEventListener) motionQuery.addEventListener("change", onMotionChange);
+  else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
+
+  resize();
+  startLoop();
+})();
+</script>
 </body>
 </html>
