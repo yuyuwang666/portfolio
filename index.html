@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#08080C">
+<title>视频作品集</title>
+<!--
+  ============================================================
+  想改什么，只看这三处：
+  ① <style> 里的 :root —— 配色、圆角、间距、背景光晕全在这块
+  ② 四个 <a class="cell"> —— 编号 / 字母 / 副标题 / 跳转链接
+  ③ 最下面的 <header> 文案 —— 标题和那句说明
+  改完保存，刷新浏览器即可看到效果。
+  ============================================================
+-->
+<style>
+  :root{
+    /* ①-1 底色与文字
+       想换浅色：--bg 改 #F5F5F7，--ink 改 #111111，--line 改 rgba(0,0,0,.1) */
+    --bg:   #08080C;
+    --ink:  #F5F6F8;
+    --dim:  #8A8C99;
+    --line: rgba(255,255,255,.09);
+
+    /* ①-2 四个按钮的主色，按顺序对应：MG / 3D / 2D / AI */
+    --c1: #33E1FF;
+    --c2: #A78BFA;
+    --c3: #4ADE80;
+    --c4: #FFB454;
+
+    /* ①-3 尺寸：--gap 越大越松，--radius 越小越方 */
+    --gap:    13px;
+    --radius: 22px;
+    --max-w:  460px;
+
+    /* ①-4 背景三团光晕的浓淡，改成 0 就完全关掉 */
+    --glow-a: .20;
+    --glow-b: .20;
+    --glow-c: .13;
+  }
+
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    padding:calc(28px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom));
+    display:flex;justify-content:center;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60% 38% at 12% -6%, rgba(51,225,255,var(--glow-a)), transparent 70%),
+      radial-gradient(58% 40% at 92% 8%, rgba(167,139,250,var(--glow-b)), transparent 72%),
+      radial-gradient(70% 40% at 50% 108%, rgba(255,180,84,var(--glow-c)), transparent 70%);
+  }
+  .wrap{width:100%;max-width:var(--max-w);position:relative;z-index:1}
+
+  /* 顶部文案 */
+  header{margin-bottom:26px}
+  .tag{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin-bottom:16px;
+  }
+  .tag i{width:5px;height:5px;border-radius:50%;background:var(--c1);box-shadow:0 0 10px var(--c1)}
+  h1{font-size:31px;line-height:1.24;margin:0 0 10px;font-weight:700;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--dim);font-weight:400;font-size:20px}
+  header p{margin:0;font-size:13px;line-height:1.7;color:var(--dim)}
+
+  /* 四宫格 */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+  .cell{
+    position:relative;display:block;aspect-ratio:1/1;overflow:hidden;
+    border-radius:var(--radius);text-decoration:none;color:inherit;
+    border:1px solid var(--line);
+    background:linear-gradient(158deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 55%,rgba(255,255,255,.05));
+    padding:16px;
+    transition:transform .16s ease,border-color .25s ease,box-shadow .3s ease,background .25s ease;
+  }
+  .cell::after{              /* 按钮内部那团色光 */
+    content:"";position:absolute;width:150px;height:150px;border-radius:50%;
+    right:-46px;bottom:-56px;filter:blur(30px);opacity:.55;background:var(--c);
+    transition:opacity .3s ease,transform .3s ease;
+  }
+  .cell:active{transform:scale(.972)}
+  .cell:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+  @media (hover:hover){
+    .cell:hover{
+      border-color:var(--c);
+      background:linear-gradient(158deg,rgba(255,255,255,.11),rgba(255,255,255,.02) 55%,rgba(255,255,255,.06));
+      box-shadow:0 16px 44px -20px var(--c);
+    }
+    .cell:hover::after{opacity:.9;transform:scale(1.12)}
+  }
+
+  .arrow{
+    position:absolute;right:15px;top:15px;width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    color:rgba(255,255,255,.62);font-size:12px;background:rgba(255,255,255,.04);
+  }
+  .inner{position:relative;z-index:1;height:100%;display:flex;flex-direction:column}
+  .num{display:block;font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.34);font-variant-numeric:tabular-nums}
+  .abbr{
+    display:block;margin-top:auto;font-size:34px;line-height:1;font-weight:800;letter-spacing:-1.2px;
+    color:#fff;filter:drop-shadow(0 0 16px var(--c));
+  }
+  .sub{display:block;margin-top:7px;font-size:11px;color:var(--dim)}
+
+  /* 底部「全部作品」 */
+  .all{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-top:14px;padding:15px 17px;border-radius:18px;
+    border:1px solid var(--line);background:rgba(255,255,255,.035);
+    text-decoration:none;color:var(--ink);font-size:13.5px;
+    transition:transform .16s ease,border-color .2s ease;
+  }
+  .all:active{transform:scale(.985)}
+  .all .txt{display:flex;flex-direction:column;gap:3px}
+  .all small{font-size:11px;color:var(--dim)}
+  .all .go{font-size:12px;color:var(--dim)}
+  footer{margin-top:22px;font-size:11px;color:rgba(255,255,255,.28);text-align:center}
+
+  @media (min-width:560px){
+    h1{font-size:38px}
+    .abbr{font-size:40px}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ③ 顶部文案 -->
+    <header>
+      <div class="tag"><i></i>Portfolio 2026</div>
+      <h1>视频作品集 <em>Selected Works</em></h1>
+      <p>四类方向的成片与实验镜头，点方块进入对应作品区，可直接播放。</p>
+    </header>
+
+    <main class="grid">
+
+      <!-- 按钮 01 · MG　颜色改 :root 的 --c1 -->
+      <a class="cell" style="--c:var(--c1)"
+         href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vew9FczWcR"
+         target="_blank" rel="noopener">
+        <div class="arrow">↗</div>
+        <div class="inner">
+          <span class="num">01</span>
+          <span class="abbr">MG</span>
+          <span class="sub">Motion Graphics</span>
+        </div>
+      </a>
+
+      <!-- 按钮 02 · 3D　颜色改 --c2 -->
+      <a class="cell" style="--c:var(--c2)"
+         href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewA7BGnUX"
+         target="_blank" rel="noopener">
+        <div class="arrow">↗</div>
+        <div class="inner">
+          <span class="num">02</span>
+          <span class="abbr">3D</span>
+          <span class="sub">Three Dimension</span>
+        </div>
+      </a>
+
+      <!-- 按钮 03 · 2D　颜色改 --c3 -->
+      <a class="cell" style="--c:var(--c3)"
+         href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewFF0VTvJ"
+         target="_blank" rel="noopener">
+        <div class="arrow">↗</div>
+        <div class="inner">
+          <span class="num">03</span>
+          <span class="abbr">2D</span>
+          <span class="sub">Two Dimension</span>
+        </div>
+      </a>
+
+      <!-- 按钮 04 · AI　颜色改 --c4 -->
+      <a class="cell" style="--c:var(--c4)"
+         href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewJaVb1xX"
+         target="_blank" rel="noopener">
+        <div class="arrow">↗</div>
+        <div class="inner">
+          <span class="num">04</span>
+          <span class="abbr">AI</span>
+          <span class="sub">AI Visual</span>
+        </div>
+      </a>
+
+    </main>
+
+    <a class="all" href="https://my.feishu.cn/base/UaPjbKNoxaaDoEsfVrhc4uAnn4e?table=tblioFrW7Td6r5Ly&amp;view=vewSSzqbSD"
+       target="_blank" rel="noopener">
+      <span class="txt">
+        <span>全部作品</span>
+        <small>按分类混排一览</small>
+      </span>
+      <span class="go">打开 ↗</span>
+    </a>
+
+    <footer>作品持续更新</footer>
+  </div>
+</body>
+</html>
